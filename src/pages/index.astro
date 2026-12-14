@@ -1,0 +1,374 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Logo from "../components/Logo.astro";
+import Phones from "../components/Phones.astro";
+import Mark from "../components/Mark.astro";
+import Icon from "../components/Icon.astro";
+import fontText from "../fonts/FixelText-Regular.woff2?url";
+import fontDisplay from "../fonts/FixelDisplay-Bold.woff2?url";
+import "../styles/home.css";
+import {
+  fmt, FREE, VIBER, TELEGRAM, EMAIL, MAP24, MAP28, routes, doctors, specialties,
+  H_LDC, H_LAB, H_MRI, H_CT, H_XR, LDC_PHONES, MRI_PHONES, CT_PHONES, XR_PHONES,
+} from "../data";
+
+const title = "Гемо Медика — аналізи, МРТ, КТ і лікарі в Ужгороді";
+const description = "Клініка на Капушанській, 24 і 28: лабораторія, УЗД, МРТ, КТ, рентген, лікарі для дорослих і дітей, Скринінг 40+. Безкоштовна лінія 0 800 400 401.";
+const NOTE = "Розділ у розробці";
+
+const nav = [
+  ["#hero", "Маршрути"], ["#diagnostics", "Діагностика"], ["#screening", "Скринінг 40+"],
+  ["#results", "Результати"], ["#doctors", "Лікарі"], ["#contacts", "Контакти"],
+];
+
+const spec = (opens: string, hours: string) => ({ "@type": "OpeningHoursSpecification", description: `${opens}: ${hours}` });
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Гемо Медика",
+  description,
+  foundingDate: "2013-02",
+  telephone: FREE,
+  email: EMAIL,
+  areaServed: "Ужгород, Закарпатська область",
+  address: [
+    { "@type": "PostalAddress", streetAddress: "вул. Капушанська, 28", addressLocality: "Ужгород", addressCountry: "UA" },
+    { "@type": "PostalAddress", streetAddress: "вул. Капушанська, 24", addressLocality: "Ужгород", addressCountry: "UA" },
+  ],
+  department: [
+    { "@type": "MedicalClinic", name: "Лікувально-діагностичний центр", telephone: LDC_PHONES[0],
+      address: { "@type": "PostalAddress", streetAddress: "вул. Капушанська, 28", addressLocality: "Ужгород", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "19:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "16:00" },
+      ] },
+    { "@type": "MedicalClinic", name: "Кабінет МРТ", telephone: MRI_PHONES[0],
+      address: { "@type": "PostalAddress", streetAddress: "вул. Капушанська, 24", addressLocality: "Ужгород", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "20:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "16:00" },
+      ] },
+    { "@type": "MedicalClinic", name: "Кабінет КТ", telephone: CT_PHONES[0],
+      address: { "@type": "PostalAddress", streetAddress: "вул. Капушанська, 24", addressLocality: "Ужгород", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "09:00", closes: "17:30" },
+      ] },
+    { "@type": "MedicalClinic", name: "Кабінет рентгенографії", telephone: XR_PHONES[0],
+      address: { "@type": "PostalAddress", streetAddress: "вул. Капушанська, 24", addressLocality: "Ужгород", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "09:00", closes: "18:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
+      ] },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={fontText} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#174479" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <Fragment slot="header">
+    <div class="utility">
+      <div class="wrap utility__in">
+        <FutureLink note={NOTE}>Онлайн-результати</FutureLink>
+        <FutureLink note={NOTE}>Кабінет лікаря</FutureLink>
+        <FutureLink note={NOTE}>Онлайн оплата</FutureLink>
+        <FutureLink note={NOTE}>Ціни</FutureLink>
+      </div>
+    </div>
+    <header class="site-header" data-rec="R-004">
+      <div class="wrap header__in">
+        <a class="brand" href="#top" aria-label="Гемо Медика — на початок сторінки"><Logo /></a>
+        <nav class="nav" id="nav" aria-label="Розділи сторінки">
+          <ul>
+            {nav.map(([h, t]) => <li><a href={h}>{t}</a></li>)}
+          </ul>
+          <button type="button" class="btn btn--sm nav__book" data-open-book>Записатися</button>
+        </nav>
+        <a class="header__tel" href={`tel:${FREE}`}>
+          <Icon name="phone" /><span>0 800 400 401</span>
+        </a>
+        <button type="button" class="btn btn--sm header__book" data-open-book data-rec="S-R009">Записатися</button>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+          <Icon name="menu" />
+        </button>
+      </div>
+    </header>
+  </Fragment>
+
+  <!-- 01 -->
+  <Section id="hero" rec="R-001" class="sec sec--hero on-dark">
+    <Mark n="01" label="Маршрут" />
+    <div class="wrap hero__in">
+      <h1 class="hero__h1" data-rec="SE-R002">Від питання до відповіді: аналізи, МРТ, КТ і лікарі на&nbsp;Капушанській в&nbsp;Ужгороді</h1>
+      <p class="hero__lead" data-rec="R-003">Два будинки на одній вулиці: скажіть, з чим ви прийшли, і ми покажемо корпус, години й телефон потрібного кабінету.</p>
+      <h2 class="hero__q" id="situations" data-rec="R-012">З чим ви прийшли?</h2>
+      <ul class="sit-list" aria-labelledby="situations">
+        {routes.map((r, i) => (
+          <li class="sit-item">
+            <a class="sit" href={`#route-${r.id}`} data-route={r.id} aria-current={i === 0 ? "true" : undefined}>
+              <span class="sit__t">{r.label}</span><Icon name="arrow" />
+            </a>
+            <article class="route" id={`route-${r.id}`} data-open={i === 0 ? "true" : undefined} aria-label={r.title}>
+              <h3 class="route__title">{r.title}</h3>
+              <ol class="route__stops">
+                <li class="stop"><span class="stop__n">01</span><span class="stop__t">{r.where.title}</span><span class="stop__m">{r.where.main}</span><span class="stop__s">{r.where.sub}</span></li>
+                <li class="stop"><span class="stop__n">02</span><span class="stop__t">{r.when.title}</span><span class="stop__m">{r.when.main}</span><span class="stop__s">{r.when.sub}</span></li>
+                <li class="stop"><span class="stop__n">03</span><span class="stop__t">{r.know.title}</span><span class="stop__m">{r.know.main}</span><span class="stop__s">{r.know.sub}</span></li>
+                <li class="stop stop--act">
+                  <span class="stop__n">04</span><span class="stop__t">Записатися</span>
+                  <ul class="dials">
+                    {r.dials.map((d) => (
+                      <li class="dial">
+                        <span class="dial__l">{d.label}</span>
+                        <a class="btn btn--sm" href={`tel:${d.phone}`}><Icon name="phone" />{fmt(d.phone)}</a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a class="stop__alt" href={VIBER}>або написати у Viber<Icon name="arrow" /></a>
+                </li>
+                <i class="route__line" aria-hidden="true"></i>
+              </ol>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 02 -->
+  <Section id="diagnostics" rec="R-002" class="sec" label="Два корпуси на Капушанській">
+    <Mark n="02" label="Корпуси" />
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 data-rec="SE-R014">Два корпуси на&nbsp;Капушанській</h2>
+        <p class="lead">Послуги подано за місцем: спершу — будинок, потім — що в ньому робимо, коли і за яким телефоном.</p>
+      </header>
+      <div class="houses">
+        <article class="house house--28">
+          <p class="house__no" aria-hidden="true">28</p>
+          <div class="house__body">
+            <h3 class="house__h">Капушанська, 28</h3>
+            <p class="house__sub">Лікувально-діагностичний центр · біля «Білочки»</p>
+            <img class="photo" src="img/uzd-400.webp" srcset="img/uzd-400.webp 400w, img/uzd-780.webp 780w" sizes="(min-width:1024px) 400px, 80vw" width="400" height="300" loading="lazy" decoding="async" alt="Лікарка проводить УЗД у кабінеті ультразвукової діагностики" />
+            <ul class="svc-list">
+              <li data-reveal style="--reveal-delay:0ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">Лабораторна діагностика</span><span class="svc__d">Забір матеріалу {H_LAB}</span></span><span class="svc__p"><Icon name="arrow" /></span></FutureLink></li>
+              <li data-reveal style="--reveal-delay:50ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">Ультразвукова діагностика</span><span class="svc__d">УЗД у лікувально-діагностичному центрі</span></span><span class="svc__p"><Icon name="arrow" /></span></FutureLink></li>
+              <li data-reveal style="--reveal-delay:100ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">Функціональна діагностика</span><span class="svc__d">Інструментальні методи обстеження</span></span><span class="svc__p"><Icon name="arrow" /></span></FutureLink></li>
+              <li data-reveal style="--reveal-delay:150ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">Консультації спеціалістів</span><span class="svc__d">14 спеціальностей, для дорослих і дітей</span></span><span class="svc__p"><Icon name="arrow" /></span></FutureLink></li>
+            </ul>
+            <p class="house__hours"><strong>Години:</strong> {H_LDC}</p>
+            <p class="house__tel"><strong>Телефони:</strong> <Phones phones={LDC_PHONES} /></p>
+          </div>
+        </article>
+
+        <article class="house house--24">
+          <p class="house__no" aria-hidden="true">24</p>
+          <div class="house__body">
+            <h3 class="house__h">Капушанська, 24</h3>
+            <p class="house__sub">Відокремлене відділення: МРТ, КТ, рентген</p>
+            <img class="photo" src="img/mrt-400.webp" srcset="img/mrt-400.webp 400w, img/mrt-780.webp 780w" sizes="(min-width:1024px) 400px, 80vw" width="400" height="300" loading="lazy" decoding="async" alt="Магнітно-резонансний томограф у кабінеті МРТ" />
+            <ul class="svc-list">
+              <li data-reveal style="--reveal-delay:0ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">МРТ</span><span class="svc__d">{H_MRI}</span></span><span class="svc__p"><span class="svc__price">2&nbsp;800 грн<small>головного мозку, без контрасту</small></span><Icon name="arrow" /></span></FutureLink></li>
+              <li data-reveal style="--reveal-delay:50ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">КТ</span><span class="svc__d">{H_CT}</span></span><span class="svc__p"><Icon name="arrow" /></span></FutureLink></li>
+              <li data-reveal style="--reveal-delay:100ms"><FutureLink class="svc" note={NOTE}><span class="svc__main"><span class="svc__n">Рентген</span><span class="svc__d">{H_XR}</span></span><span class="svc__p"><Icon name="arrow" /></span></FutureLink></li>
+            </ul>
+            <p class="house__tel"><strong>МРТ:</strong> <Phones phones={MRI_PHONES} /></p>
+            <p class="house__tel"><strong>КТ:</strong> <Phones phones={CT_PHONES} /></p>
+            <p class="house__tel"><strong>Рентген:</strong> <Phones phones={XR_PHONES} /></p>
+            <p class="house__note">Орієнтир: Обласний клінічний центр нейрохірургії та неврології.</p>
+          </div>
+        </article>
+      </div>
+      <p class="all-link"><FutureLink note={NOTE}>Весь прайс</FutureLink></p>
+    </div>
+  </Section>
+
+  <!-- 03 -->
+  <Section id="screening" rec="R-009" class="sec sec--surface" label="Скринінг здоров'я 40+">
+    <Mark n="03" label="Скринінг" />
+    <div class="wrap scr">
+      <div class="scr__lead">
+        <p class="scr__big" aria-hidden="true">40+</p>
+        <h2>Скринінг здоров'я&nbsp;40+</h2>
+        <p class="lead" data-rec="R-011">Національна програма діє з 1 січня 2026 року: безоплатно перевірити серце, судини та рівень цукру в крові — за Дія.Карткою, за один візит.</p>
+        <p class="scr__fact">Держава покриває вартість обстеження (2&nbsp;000 грн) через Дія.Картку, тому для вас воно безоплатне. Обстеження і консультація — до 40–60 хвилин.</p>
+        <p><a class="btn" href={`tel:${FREE}`}><Icon name="phone" />Записатися: 0 800 400 401</a></p>
+      </div>
+      <ol class="stages">
+        <li class="stage" data-reveal style="--reveal-delay:0ms">
+          <span class="stage__n">1</span>
+          <h3>Фізикальне обстеження</h3>
+          <p>Артеріальний тиск і пульс, вага, зріст та індекс маси тіла, окружність талії.</p>
+        </li>
+        <li class="stage" data-reveal style="--reveal-delay:50ms">
+          <span class="stage__n">2</span>
+          <h3>Анкетування й оцінка ризиків</h3>
+          <p>Ризик інфаркту й інсульту за шкалою SCORE-2, скринінг діабету (FINDRISC), стан ментального здоров'я.</p>
+        </li>
+        <li class="stage" data-reveal style="--reveal-delay:100ms">
+          <span class="stage__n">3</span>
+          <h3>Лабораторні дослідження</h3>
+          <p>Ліпідограма, глікований гемоглобін (HbA1c); креатинін, електроліти й ЕКГ з розшифровкою — за показаннями.</p>
+        </li>
+        <li class="stage" data-reveal style="--reveal-delay:150ms">
+          <span class="stage__n">4</span>
+          <h3>Консультація лікаря</h3>
+          <p>Індивідуальний прогноз здоров'я на 10 років і чіткий план дій або направлення до вузьких спеціалістів.</p>
+        </li>
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 04 -->
+  <Section id="results" class="sec sec--blue on-dark" label="Від аналізу до відповіді">
+    <Mark n="04" label="Результат" />
+    <div class="wrap res">
+      <div class="res__text">
+        <h2>Від аналізу до відповіді</h2>
+        <p class="lead">Власна лабораторія на обладнанні SIEMENS: матеріал здаєте на Капушанській, 28, а результат отримуєте онлайн або в Telegram-боті.</p>
+        <p class="res__num" data-rec="R-008"><span class="res__big">35&nbsp;тис.+</span> аналізів на рік <small>за даними клініки</small></p>
+        <div class="res__act">
+          <FutureLink class="btn btn--on-dark" note={NOTE}>Онлайн-результати</FutureLink>
+          <a class="btn btn--line-dark" href={TELEGRAM}>Telegram-бот<Icon name="arrow" /></a>
+        </div>
+      </div>
+      <img class="photo photo--dark" src="img/lab-400.webp" srcset="img/lab-400.webp 400w, img/lab-780.webp 780w" sizes="(min-width:1024px) 400px, 90vw" width="400" height="300" loading="lazy" decoding="async" alt="Лаборант працює з пробірками на аналізаторі SIEMENS" />
+    </div>
+  </Section>
+
+  <!-- 05 -->
+  <Section id="doctors" class="sec" label="Лікарі">
+    <Mark n="05" label="Лікарі" />
+    <div class="wrap">
+      <header class="sec-head">
+        <h2>Лікарі, до&nbsp;яких ви прийдете</h2>
+        <p class="lead">Сімейні лікарі й педіатри — перші, кого побачить ваша родина.</p>
+      </header>
+      <ul class="docs">
+        {doctors.map((d, i) => (
+          <li class={`doc doc--${i + 1}`}>
+            <img src={d.img} width="370" height="493" loading="lazy" decoding="async" alt={`${d.name}, ${d.post}`} />
+            <h3>{d.name}</h3>
+            <p>{d.post}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="spec">
+        <div class="spec__h">
+          <h3>14 спеціальностей</h3>
+          <p>Дорослі й дитячі лікарі в лікувально-діагностичному центрі.</p>
+          <p><FutureLink note={NOTE}>Усі лікарі</FutureLink></p>
+        </div>
+        <ul class="spec__list">
+          {specialties.map((s) => (
+            <li>{s.n}{s.kids && <span class="spec__kids"> · {s.kids}</span>}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 06 -->
+  <Section id="primary-care" class="sec sec--surface" label="Сімейний лікар і декларація">
+    <Mark n="06" label="Сім'я" />
+    <div class="wrap pc">
+      <div class="pc__text">
+        <h2>Сімейний лікар для всієї родини</h2>
+        <p class="lead">Сімейна медицина та педіатрія в одному закладі: підпишіть декларацію, пройдіть огляд і вакцинацію, зберіть дитину до садка чи школи.</p>
+        <ul class="pc__list">
+          <li><strong>Декларація з сімейним лікарем</strong><span>Підписання декларацій для дорослого й дитини.</span><span class="pc__links"><FutureLink note={NOTE}>Анкета для дорослого</FutureLink><FutureLink note={NOTE}>Анкета для дитини</FutureLink></span></li>
+          <li><strong>Педіатр і дитячі спеціалісти</strong><span>Невропатолог, ортопед-травматолог, хірург, дерматовенеролог, офтальмолог.</span></li>
+          <li><strong>Вакцинація</strong><span>Щеплення в клініці: терміни й наявність уточнюйте за телефоном.</span></li>
+          <li><strong>Пакети обстежень перед садком і школою</strong><span>Обстеження для вступу до садка та школи.</span></li>
+        </ul>
+        <p><a class="btn" href={`tel:${LDC_PHONES[0]}`}><Icon name="phone" />Зателефонувати: {fmt(LDC_PHONES[0])}</a></p>
+      </div>
+      <img class="photo" src="img/clinic-400.webp" srcset="img/clinic-400.webp 400w, img/clinic-780.webp 780w" sizes="(min-width:1024px) 400px, 90vw" width="400" height="300" loading="lazy" decoding="async" alt="Рецепція клініки Гемо Медика" />
+    </div>
+  </Section>
+
+  <!-- 07 -->
+  <Section id="contacts" rec="R-019" class="sec sec--deep on-dark" label="Відвідування">
+    <Mark n="07" label="Відвідування" />
+    <div class="wrap">
+      <header class="sec-head">
+        <h2>Відвідування</h2>
+        <p class="lead">Чотири кабінети в двох будинках на Капушанській: оберіть свій і телефонуйте безпосередньо.</p>
+      </header>
+      <p class="free">
+        <span class="free__l">Безкоштовна лінія</span>
+        <a class="free__n" href={`tel:${FREE}`}>0 800 400 401</a>
+      </p>
+      <table class="cab">
+        <caption class="visually-hidden">Кабінети: адреса, години роботи і телефони</caption>
+        <thead><tr><th scope="col">Кабінет</th><th scope="col">Адреса</th><th scope="col">Години</th><th scope="col">Телефон</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Лікувально-діагностичний центр</th><td data-l="Адреса">Капушанська, 28</td><td data-l="Години">{H_LDC}<br /><span class="cab__sub">забір матеріалу {H_LAB}</span></td><td data-l="Телефон"><Phones phones={LDC_PHONES} /></td></tr>
+          <tr><th scope="row">МРТ</th><td data-l="Адреса">Капушанська, 24</td><td data-l="Години">{H_MRI}</td><td data-l="Телефон"><Phones phones={MRI_PHONES} /></td></tr>
+          <tr><th scope="row">КТ</th><td data-l="Адреса">Капушанська, 24</td><td data-l="Години">{H_CT}</td><td data-l="Телефон"><Phones phones={CT_PHONES} /></td></tr>
+          <tr><th scope="row">Рентген</th><td data-l="Адреса">Капушанська, 24</td><td data-l="Години">{H_XR}</td><td data-l="Телефон"><Phones phones={XR_PHONES} /></td></tr>
+        </tbody>
+      </table>
+      <ul class="chan">
+        <li><a class="btn btn--on-dark" href={VIBER}>Viber<Icon name="arrow" /></a></li>
+        <li><a class="btn btn--line-dark" href={TELEGRAM}>Telegram-бот<Icon name="arrow" /></a></li>
+        <li><a class="btn btn--line-dark" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li><a class="btn btn--line-dark" href={MAP28} rel="noopener">Карта: Капушанська, 28<Icon name="arrow" /></a></li>
+        <li><a class="btn btn--line-dark" href={MAP24} rel="noopener">Карта: Капушанська, 24<Icon name="arrow" /></a></li>
+      </ul>
+      <p class="lic">З 2013 року. Ліцензія МОЗ України АЕ №282400 від 13.02.2014.</p>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <footer class="footer on-dark">
+      <div class="wrap footer__in">
+        <div class="footer__c footer__brand">
+          <Logo class="logo--light" />
+          <p>Гемо Медика — медичний центр в Ужгороді з 2013 року.</p>
+        </div>
+        <div class="footer__c">
+          <h2 class="footer__h">Корпуси</h2>
+          <p>вул. Капушанська, 28 — лікувально-діагностичний центр</p>
+          <p>вул. Капушанська, 24 — МРТ, КТ, рентген</p>
+          <p><a href={`tel:${FREE}`}>0 800 400 401</a></p>
+        </div>
+        <div class="footer__c">
+          <h2 class="footer__h">Про клініку</h2>
+          <ul>
+            <li><FutureLink note={NOTE}>Публічний договір</FutureLink></li>
+            <li><FutureLink note={NOTE}>Обробка персональних даних</FutureLink></li>
+            <li data-rec="S-R008"><a href="https://www.facebook.com/hemomedika/" rel="noopener">Facebook</a> <span class="footer__sep">·</span> <a href="https://www.instagram.com/hemomedika/" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <div class="dock" data-rec="R-007" aria-label="Швидкий зв'язок">
+      <a class="btn" href={`tel:${FREE}`}><Icon name="phone" />Зателефонувати</a>
+      <a class="btn btn--line" href={VIBER}>Viber</a>
+    </div>
+
+    <dialog class="book" id="book" data-rec="R-005" aria-labelledby="book-h">
+      <form method="dialog" class="book__close"><button class="icon-btn" aria-label="Закрити"><Icon name="close" /></button></form>
+      <h2 id="book-h">Як записатися</h2>
+      <p>Оберіть зручний канал зв'язку.</p>
+      <ul class="book__list">
+        <li><span>Безкоштовна лінія</span><a class="btn" href={`tel:${FREE}`}><Icon name="phone" />0 800 400 401</a></li>
+        <li><span>Viber</span><a class="btn btn--ghost" href={VIBER}>Написати<Icon name="arrow" /></a></li>
+        <li><span>Telegram-бот</span><a class="btn btn--ghost" href={TELEGRAM}>Відкрити<Icon name="arrow" /></a></li>
+      </ul>
+      <p class="book__note">Кабінети МРТ, КТ і рентгену мають окремі телефони — вони в розділі <a href="#contacts" data-close-book>«Відвідування»</a>.</p>
+    </dialog>
+  </Fragment>
+</Base>
+
+<script>
+  import "../scripts/home.ts";
+</script>

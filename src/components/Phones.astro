@@ -1,0 +1,14 @@
+---
+// Телефони: кожен tel: — окремим посиланням, між сусідніми — видимий роздільник.
+import { fmt } from "../data";
+interface Props { phones: string[]; class?: string; }
+const { phones, class: cls } = Astro.props;
+---
+<span class:list={["phones", cls]}>
+  {phones.map((p, i) => (
+    <>
+      {i > 0 && <span class="phones__sep">{" · "}</span>}
+      <a class="phones__a" href={`tel:${p}`}>{fmt(p)}</a>
+    </>
+  ))}
+</span>

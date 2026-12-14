@@ -1,0 +1,9 @@
+---
+// Зупинка на червоній нитці маршруту (лише десктоп; декоративно, сама секція має заголовок).
+interface Props { n: string; label: string; }
+const { n, label } = Astro.props;
+---
+<div class="mark" aria-hidden="true">
+  <i class="mark__line"></i>
+  <div class="mark__top"><span class="mark__n">{n}</span><span class="mark__t">{label}</span></div>
+</div>

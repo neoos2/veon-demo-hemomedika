@@ -1,0 +1,49 @@
+/* Hallmark · shape: route map (маршрут → зупинки) · genre: modern-minimal · theme: custom · job: book · idea: "Від питання до відповіді — на одній вулиці: червона нитка маршруту з логотипа проходить через усю сторінку" · vibe: "спокійна, точна, міська, медична, українська"
+ * paper: #FFFFFF · accent: #BA2025 · display: Fixel Display · body: Fixel Text · hero: суцільний синій #174479, H1 і маршрутизатор ситуацій без фото · nav: біла тонка шапка з якорями · footer: глибокий синій, 3 колонки · imagery: client photos · signature: червона нитка маршруту з номерами зупинок 01–07
+ * axes: paper-white+blue/display-grotesk/accent-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, фото клієнтські й малі — головний візуал типографський, фото показані кадром ≤ 400 px */
+/* Client design tokens — з design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Fixel Display"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/FixelDisplay-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/FixelDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/FixelDisplay-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/FixelText-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/FixelText-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/FixelText-SemiBold.woff2") format("woff2"); }
+
+:root {
+  --color-primary: #174479;
+  --color-accent: #BA2025;
+  --color-accent-on-dark: #F2B8BA;
+  --color-deep: #0E2A4D;
+  --color-bg: #FFFFFF;
+  --color-surface: #EEF2F7;
+  --color-text: #14213A;
+  --color-text-muted: #4A5872;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #C9D6EA;
+  --color-line: rgb(20 33 58 / .14);
+  --color-line-dark: rgb(201 214 234 / .28);
+
+  --font-display: "Fixel Display", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+
+  --radius: 4px;
+  --radius-btn: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --space: 1.25rem;
+  --container: 1280px;
+  --gutter: 1.25rem;
+  --thread: 0px;
+  --header-h: 60px;
+
+  --fs-h1: clamp(2.125rem, 1.2rem + 4vw, 4.25rem);
+  --fs-h2: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --fs-h3: clamp(1.5rem, 1.3rem + .8vw, 2rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --fs-text: clamp(1rem, .98rem + .1vw, 1.0625rem);
+  --fs-note: .875rem;
+  --section-y: 4rem;
+}
+@media (min-width: 768px) { :root { --gutter: 2.5rem; --header-h: 68px; --section-y: 5rem; } }
+@media (min-width: 1024px) { :root { --gutter: 4rem; --thread: 96px; --header-h: 72px; --section-y: 6.5rem; } }
